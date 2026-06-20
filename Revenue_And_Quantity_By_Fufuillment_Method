@@ -1,0 +1,9 @@
+SELECT fulfilment,
+       COUNT(*) AS total_orders,
+       SUM(qty) AS total_units_sold,
+       SUM(amount) AS total_revenue
+FROM itcs6190_raw_data_pk
+WHERE LOWER(status) NOT IN ('cancelled', 'pending')
+GROUP BY fulfilment
+ORDER BY total_revenue DESC
+LIMIT 10;
